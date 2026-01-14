@@ -1,0 +1,14 @@
+name: dev-cd-wf
+on:
+   push:
+     branches:
+        -develop
+jobs:
+  dev-dep-job:
+    environment: "environment"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dev deployment Job
+        run: echo "Your APP IS ging to be deployed on render"
+      - name: Send message to Render
+        run: curl -X POST ${{secrets.RENDER_DEP_HOOK}}
